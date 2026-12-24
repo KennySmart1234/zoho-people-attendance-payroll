@@ -1,0 +1,470 @@
+[
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-01",
+        "check_in": "2026-12-01T07:00:00+01:00",
+        "check_out": "2026-12-01T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-01",
+        "check_in": "2026-12-01T07:00:00+01:00",
+        "check_out": "2026-12-01T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-02",
+        "check_in": "2026-12-02T07:00:00+01:00",
+        "check_out": "2026-12-02T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-02",
+        "check_in": "2026-12-02T07:00:00+01:00",
+        "check_out": "2026-12-02T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-03",
+        "check_in": "2026-12-03T07:00:00+01:00",
+        "check_out": "2026-12-03T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-03",
+        "check_in": "2026-12-03T07:00:00+01:00",
+        "check_out": "2026-12-03T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-04",
+        "check_in": "2026-12-04T07:00:00+01:00",
+        "check_out": "2026-12-04T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-04",
+        "check_in": "2026-12-04T07:00:00+01:00",
+        "check_out": "2026-12-04T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-05",
+        "check_in": "2026-12-05T07:00:00+01:00",
+        "check_out": "2026-12-05T11:00:00+01:00",
+        "worked_hours": 4.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-05",
+        "check_in": "2026-12-05T07:00:00+01:00",
+        "check_out": "2026-12-05T11:00:00+01:00",
+        "worked_hours": 4.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-07",
+        "check_in": "2026-12-07T07:00:00+01:00",
+        "check_out": "2026-12-07T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-07",
+        "check_in": "2026-12-07T07:00:00+01:00",
+        "check_out": "2026-12-07T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-08",
+        "check_in": "2026-12-08T07:00:00+01:00",
+        "check_out": "2026-12-08T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-08",
+        "check_in": "2026-12-08T07:00:00+01:00",
+        "check_out": "2026-12-08T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-09",
+        "check_in": "2026-12-09T07:00:00+01:00",
+        "check_out": "2026-12-09T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-09",
+        "check_in": "2026-12-09T07:00:00+01:00",
+        "check_out": "2026-12-09T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-10",
+        "check_in": "2026-12-10T07:00:00+01:00",
+        "check_out": "2026-12-10T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-10",
+        "check_in": "2026-12-10T07:00:00+01:00",
+        "check_out": "2026-12-10T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-11",
+        "check_in": "2026-12-11T07:00:00+01:00",
+        "check_out": "2026-12-11T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-11",
+        "check_in": "2026-12-11T07:00:00+01:00",
+        "check_out": "2026-12-11T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-12",
+        "check_in": "2026-12-12T07:00:00+01:00",
+        "check_out": "2026-12-12T11:00:00+01:00",
+        "worked_hours": 4.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-12",
+        "check_in": "2026-12-12T07:00:00+01:00",
+        "check_out": "2026-12-12T11:00:00+01:00",
+        "worked_hours": 4.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-14",
+        "check_in": "2026-12-14T07:00:00+01:00",
+        "check_out": "2026-12-14T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-14",
+        "check_in": "2026-12-14T07:00:00+01:00",
+        "check_out": "2026-12-14T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-15",
+        "check_in": "2026-12-15T07:00:00+01:00",
+        "check_out": "2026-12-15T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-15",
+        "check_in": "2026-12-15T07:00:00+01:00",
+        "check_out": "2026-12-15T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-16",
+        "check_in": "2026-12-16T07:00:00+01:00",
+        "check_out": "2026-12-16T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-16",
+        "check_in": "2026-12-16T07:00:00+01:00",
+        "check_out": "2026-12-16T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-17",
+        "check_in": "2026-12-17T07:00:00+01:00",
+        "check_out": "2026-12-17T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-17",
+        "check_in": "2026-12-17T07:00:00+01:00",
+        "check_out": null,
+        "worked_hours": null,
+        "status": "incomplete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-18",
+        "check_in": "2026-12-18T07:00:00+01:00",
+        "check_out": "2026-12-18T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-18",
+        "check_in": "2026-12-18T07:00:00+01:00",
+        "check_out": "2026-12-18T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-19",
+        "check_in": "2026-12-19T07:00:00+01:00",
+        "check_out": "2026-12-19T11:00:00+01:00",
+        "worked_hours": 4.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-19",
+        "check_in": "2026-12-19T07:00:00+01:00",
+        "check_out": "2026-12-19T11:00:00+01:00",
+        "worked_hours": 4.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-21",
+        "check_in": "2026-12-21T07:00:00+01:00",
+        "check_out": "2026-12-21T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-21",
+        "check_in": "2026-12-21T07:00:00+01:00",
+        "check_out": "2026-12-21T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-22",
+        "check_in": "2026-12-22T07:00:00+01:00",
+        "check_out": "2026-12-22T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-22",
+        "check_in": "2026-12-22T07:00:00+01:00",
+        "check_out": "2026-12-22T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-23",
+        "check_in": "2026-12-23T07:00:00+01:00",
+        "check_out": "2026-12-23T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-23",
+        "check_in": "2026-12-23T07:00:00+01:00",
+        "check_out": "2026-12-23T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-24",
+        "check_in": "2026-12-24T07:00:00+01:00",
+        "check_out": "2026-12-24T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-24",
+        "check_in": "2026-12-24T07:00:00+01:00",
+        "check_out": "2026-12-24T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-25",
+        "check_in": "2026-12-25T07:00:00+01:00",
+        "check_out": "2026-12-25T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-25",
+        "check_in": "2026-12-25T07:00:00+01:00",
+        "check_out": "2026-12-25T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-28",
+        "check_in": "2026-12-28T07:00:00+01:00",
+        "check_out": "2026-12-28T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-28",
+        "check_in": "2026-12-28T07:00:00+01:00",
+        "check_out": "2026-12-28T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-29",
+        "check_in": "2026-12-29T07:00:00+01:00",
+        "check_out": "2026-12-29T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-29",
+        "check_in": "2026-12-29T07:00:00+01:00",
+        "check_out": "2026-12-29T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-30",
+        "check_in": "2026-12-30T07:00:00+01:00",
+        "check_out": "2026-12-30T16:00:00+01:00",
+        "worked_hours": 9.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-30",
+        "check_in": "2026-12-30T07:00:00+01:00",
+        "check_out": "2026-12-30T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR001",
+        "employee_name": "Kenny Olatunji",
+        "attendance_date": "2026-12-31",
+        "check_in": "2026-12-31T07:00:00+01:00",
+        "check_out": "2026-12-31T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    },
+    {
+        "employee_id": "LFR002",
+        "employee_name": "Praise Mandick",
+        "attendance_date": "2026-12-31",
+        "check_in": "2026-12-31T07:00:00+01:00",
+        "check_out": "2026-12-31T15:00:00+01:00",
+        "worked_hours": 8.0,
+        "status": "complete"
+    }
+]
