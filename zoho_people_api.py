@@ -10,18 +10,13 @@ class ZohoPeopleAPI:
         self.access_token = config.ZOHO_ACCESS_TOKEN
 
     def _get_headers(self):
-        """
-        Build the headers required by Zoho People.
-        """
+
         return {
             "Authorization": f"Zoho-oauthtoken {self.access_token}",
             "Content-Type": "application/json"
         }
 
     def refresh_access_token(self):
-        """
-        Refresh the Zoho access token using the refresh token.
-        """
 
         response = requests.post(
             "https://accounts.zoho.com/oauth/v2/token",
@@ -54,9 +49,6 @@ class ZohoPeopleAPI:
         return self.access_token
 
     def _save_access_token(self):
-        """
-        Save the refreshed access token to the .env file.
-        """
 
         with open(".env", "r") as file:
             lines = file.readlines()
@@ -75,11 +67,6 @@ class ZohoPeopleAPI:
             file.writelines(updated_lines)
 
     def get_attendance(self, start_date=None, end_date=None):
-        """
-        Retrieve attendance records from Zoho People.
-
-        start_date and end_date are optional.
-        """
 
         url = self.base_url + config.ATTENDANCE_ENDPOINT
 
@@ -149,9 +136,6 @@ class ZohoPeopleAPI:
         return data
 
     def _validate_response(self, data):
-        """
-        Validate the response returned by Zoho People.
-        """
 
         if not isinstance(data, dict):
             raise RuntimeError(
