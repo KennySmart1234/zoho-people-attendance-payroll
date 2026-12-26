@@ -66,7 +66,7 @@ class ZohoPeopleAPI:
         with open(".env", "w") as file:
             file.writelines(updated_lines)
 
-    def get_attendance(self, start_date=None, end_date=None):
+    def get_attendance(self, start_date=None, end_date=None, email_id=None):
 
         url = self.base_url + config.ATTENDANCE_ENDPOINT
 
@@ -77,6 +77,9 @@ class ZohoPeopleAPI:
 
         if end_date:
             params["edate"] = end_date
+
+        if email_id:
+            params["emailId"] = email_id
 
         try:
             response = requests.get(
@@ -159,3 +162,97 @@ class ZohoPeopleAPI:
                     f"Zoho People API error {error_code}: "
                     f"{error_message}"
                 )
+
+
+    def get_employees(self):
+        url = self.base_url + "/forms/employee/getRecords"
+
+        try:
+            response = requests.get(
+                url,
+                headers=self._get_headers(),
+                timeout=config.REQUEST_TIMEOUT
+            )
+
+        except requests.exceptions.Timeout:
+            raise RuntimeError(
+                "Zoho People employee API request timed out."
+            )
+
+        except requests.exceptions.RequestException as error:
+            raise RuntimeError(
+                f"Unable to connect to Zoho People employee API: {error}"
+            )
+
+        if response.status_code == 401:
+            self.refresh_access_token()
+
+            try:
+                response = requests.get(
+                    url,
+                    headers=self._get_headers(),
+                    timeout=config.REQUEST_TIMEOUT
+                )
+
+            except requests.exceptions.Timeout:
+                raise RuntimeError(
+                    "Zoho People employee API request timed out."
+                )
+
+            except requests.exceptions.RequestException as error:
+                raise RuntimeError(
+                    f"Unable to connect to Zoho People employee API: {error}"
+                )
+
+        if response.status_code != 200:
+            raise RuntimeError(
+                f"Zoho People employee API returned HTTP "
+                f"{response.status_code}: {response.text}"
+            )
+
+        try:
+            data = response.json()
+
+        except ValueError:
+            raise RuntimeError(
+                "Zoho People employee API returned an invalid JSON response."
+            )
+
+        self._validate_response(data)
+
+        return data
+
+    def get_active_employees(self):
+        data = self.get_employees()
+
+        employees = []
+
+        response_data = data.get("response", {})
+        results = response_data.get("result", [])
+
+        for result in results:
+            for records in result.values():
+                for employee in records:
+
+                    if employee.get("Employeestatus") != "Active":
+                        continue
+
+                    employee_id = employee.get("EmployeeID", "")
+                    email = employee.get("EmailID", "")
+                    first_name = employee.get("FirstName", "")
+                    last_name = employee.get("LastName", "")
+                    department = employee.get("Department", "")
+                    designation = employee.get("Designation", "")
+
+                    if not employee_id or not email:
+                        continue
+
+                    employees.append({
+                        "employee_id": employee_id,
+                        "employee_name": f"{first_name} {last_name}".strip(),
+                        "email": email,
+                        "department": department,
+                        "designation": designation
+                    })
+
+        return employees
