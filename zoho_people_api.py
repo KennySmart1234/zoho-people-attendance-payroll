@@ -243,6 +243,7 @@ class ZohoPeopleAPI:
                     last_name = employee.get("LastName", "")
                     department = employee.get("Department", "")
                     designation = employee.get("Designation", "")
+                    role = employee.get("Role", "")
 
                     if not employee_id or not email:
                         continue
@@ -252,7 +253,8 @@ class ZohoPeopleAPI:
                         "employee_name": f"{first_name} {last_name}".strip(),
                         "email": email,
                         "department": department,
-                        "designation": designation
+                        "designation": designation,
+                        "role": role
                     })
 
         return employees
