@@ -4,6 +4,7 @@ from datetime import datetime
 
 from zoho_people_api import ZohoPeopleAPI
 from payroll import PayrollProcessor
+from csv_exporter import CSVExporter
 
 
 APPLICATION_START_YEAR = 2026
@@ -64,7 +65,13 @@ def process_month(year, month):
 
     processor = PayrollProcessor()
 
-    return processor.process(normalized_records)
+    payroll_results = processor.process(normalized_records)
+
+    exporter = CSVExporter()
+
+    exporter.export(payroll_results)
+
+    return payroll_results
 
 
 def get_requested_month():
