@@ -78,6 +78,8 @@ def process_month(year, month):
     normalized_records = []
 
     for employee in employees:
+        if employee.get("role") != "Team member":
+            continue
 
         attendance_data = api.get_attendance(
             start_date=start_date,
@@ -87,8 +89,27 @@ def process_month(year, month):
 
         entries = attendance_data.get("entries", [])
 
+        filtered_entries = []
+
+        for entry in entries:
+            check_in = entry.get("checkIn")
+
+            if not check_in or check_in == "-":
+                continue
+
+            check_in_date = datetime.strptime(
+                check_in,
+                "%d-%b-%Y - %I:%M %p"
+            ).date()
+
+            if (
+                    check_in_date.year == year
+                    and check_in_date.month == month
+            ):
+                filtered_entries.append(entry)
+
         employee_records = normalize_attendance(
-            entries,
+            filtered_entries,
             employee
         )
 
