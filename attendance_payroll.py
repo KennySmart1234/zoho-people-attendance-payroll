@@ -23,10 +23,13 @@ def normalize_attendance(entries, employee):
     normalized_records = []
 
     for entry in entries:
-
         check_in = entry.get("checkIn")
         check_out = entry.get("checkOut")
 
+        # If check-in is missing, we cannot calculate the
+        # attendance date from the check-in timestamp.
+        # Skip it for now because PayrollProcessor requires
+        # a valid attendance_date.
         if not check_in or check_in == "-":
             continue
 
@@ -49,7 +52,6 @@ def normalize_attendance(entries, employee):
             status = "complete"
 
         else:
-
             worked_hours = 0
             status = "incomplete"
 
@@ -67,6 +69,7 @@ def normalize_attendance(entries, employee):
         })
 
     return normalized_records
+
 
 def process_month(year, month):
     start_date, end_date = get_month_dates(year, month)
