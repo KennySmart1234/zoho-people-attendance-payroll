@@ -26,6 +26,9 @@ class PayrollProcessor:
                 weekly_payroll[key] = {
                     "employee_id": employee_id,
                     "employee_name": employee_name,
+                    "email": record.get("email", ""),
+                    "department": record.get("department", ""),
+                    "designation": record.get("designation", ""),
                     "week_start": week_start.isoformat(),
                     "week_end": week_end.isoformat(),
                     "total_hours": 0,
@@ -54,11 +57,14 @@ class PayrollProcessor:
             results.append({
                 "employee_id": summary["employee_id"],
                 "employee_name": summary["employee_name"],
+                "email": summary["email"],
+                "department": summary["department"],
+                "designation": summary["designation"],
                 "week_start": summary["week_start"],
                 "week_end": summary["week_end"],
-                "total_hours": total_hours,
-                "regular_hours": regular_hours,
-                "overtime_hours": overtime_hours,
+                "total_hours": round(total_hours, 2),
+                "regular_hours": round(regular_hours, 2),
+                "overtime_hours": round(overtime_hours, 2),
                 "incomplete_records": summary["incomplete_records"],
                 "payroll_status": status
             })
