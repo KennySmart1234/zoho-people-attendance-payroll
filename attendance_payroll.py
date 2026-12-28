@@ -109,6 +109,7 @@ def process_month(year, month):
 
             for entry in entries:
                 entry = entry.copy()
+
                 entry["attendance_date"] = date_string
 
                 employee_records = normalize_attendance(
@@ -127,6 +128,7 @@ def process_month(year, month):
         year,
         month
     )
+
 
     exporter = CSVExporter()
     exporter.export(payroll_results)
