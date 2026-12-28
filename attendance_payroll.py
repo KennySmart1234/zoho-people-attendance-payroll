@@ -1,6 +1,6 @@
 import sys
 from calendar import monthrange
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from zoho_people_api import ZohoPeopleAPI
 from payroll import PayrollProcessor
@@ -26,31 +26,38 @@ def normalize_attendance(entries, employee):
         check_in = entry.get("checkIn")
         check_out = entry.get("checkOut")
 
-        # If check-in is missing, we cannot calculate the
-        # attendance date from the check-in timestamp.
-        # Skip it for now because PayrollProcessor requires
-        # a valid attendance_date.
-        if not check_in or check_in == "-":
-            continue
+        attendance_date = entry.get("attendance_date")
 
-        check_in_time = datetime.strptime(
-            check_in,
-            "%d-%b-%Y - %I:%M %p"
-        )
+        check_in_time = None
+        check_out_time = None
+
+        if check_in and check_in != "-":
+            check_in_time = datetime.strptime(
+                check_in,
+                "%d-%b-%Y - %I:%M %p"
+            )
+
+            if not attendance_date:
+                attendance_date = check_in_time.date().isoformat()
 
         if check_out and check_out != "-":
-
             check_out_time = datetime.strptime(
                 check_out,
                 "%d-%b-%Y - %I:%M %p"
             )
 
+            if not attendance_date:
+                attendance_date = check_out_time.date().isoformat()
+
+        if not attendance_date:
+            continue
+
+        if check_in_time and check_out_time:
             worked_hours = (
                 check_out_time - check_in_time
             ).total_seconds() / 3600
 
             status = "complete"
-
         else:
             worked_hours = 0
             status = "incomplete"
@@ -61,7 +68,7 @@ def normalize_attendance(entries, employee):
             "email": employee["email"],
             "department": employee["department"],
             "designation": employee["designation"],
-            "attendance_date": check_in_time.date().isoformat(),
+            "attendance_date": attendance_date,
             "check_in": check_in,
             "check_out": check_out,
             "worked_hours": worked_hours,
@@ -74,8 +81,10 @@ def normalize_attendance(entries, employee):
 def process_month(year, month):
     start_date, end_date = get_month_dates(year, month)
 
-    api = ZohoPeopleAPI()
+    start = datetime.strptime(start_date, "%Y-%m-%d").date()
+    end = datetime.strptime(end_date, "%Y-%m-%d").date()
 
+    api = ZohoPeopleAPI()
     employees = api.get_active_employees()
 
     normalized_records = []
@@ -84,46 +93,37 @@ def process_month(year, month):
         if employee.get("role") != "Team member":
             continue
 
-        attendance_data = api.get_attendance(
-            start_date=start_date,
-            end_date=end_date,
-            email_id=employee["email"]
-        )
+        current_date = start
 
-        entries = attendance_data.get("entries", [])
+        while current_date <= end:
+            date_string = current_date.isoformat()
 
-        filtered_entries = []
+            attendance_data = api.get_attendance(
+                start_date=date_string,
+                email_id=employee["email"]
+            )
 
-        for entry in entries:
-            check_in = entry.get("checkIn")
+            entries = attendance_data.get("entries", [])
 
-            if not check_in or check_in == "-":
-                continue
+            for entry in entries:
+                entry = entry.copy()
 
-            check_in_date = datetime.strptime(
-                check_in,
-                "%d-%b-%Y - %I:%M %p"
-            ).date()
 
-            if (
-                    check_in_date.year == year
-                    and check_in_date.month == month
-            ):
-                filtered_entries.append(entry)
+                entry["attendance_date"] = date_string
 
-        employee_records = normalize_attendance(
-            filtered_entries,
-            employee
-        )
+                employee_records = normalize_attendance(
+                    [entry],
+                    employee
+                )
 
-        normalized_records.extend(employee_records)
+                normalized_records.extend(employee_records)
+
+            current_date += timedelta(days=1)
 
     processor = PayrollProcessor()
-
     payroll_results = processor.process(normalized_records)
 
     exporter = CSVExporter()
-
     exporter.export(payroll_results)
 
     return payroll_results
