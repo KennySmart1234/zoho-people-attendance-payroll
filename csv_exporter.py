@@ -12,11 +12,7 @@ class CSVExporter:
         fieldnames = [
             "employee_id",
             "employee_name",
-            "email",
             "department",
-            "designation",
-            "week_start",
-            "week_end",
             "total_hours",
             "regular_hours",
             "overtime_hours",

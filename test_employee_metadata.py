@@ -1,3 +1,4 @@
+
 import json
 
 from payroll import PayrollProcessor
@@ -13,9 +14,17 @@ for record in records:
     record["designation"] = "Field Technician"
 
 processor = PayrollProcessor()
-results = processor.process(records)
+results = processor.process(records, 2026, 12)
+
+# Verify that monthly payroll retains department metadata.
+for result in results:
+    assert "department" in result
+    assert result["department"] == "Field Maintenance"
 
 exporter = CSVExporter()
-exporter.export(results, "payroll_metadata_test.csv")
+success = exporter.export(results, "payroll_metadata_test.csv")
 
-print("Metadata test completed.")
+assert success is True
+
+print("Employee metadata and monthly payroll test passed.")
+print("Employees processed:", len(results))
