@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import requests
 
 import config
@@ -73,10 +75,11 @@ class ZohoPeopleAPI:
         params = {}
 
         if start_date:
-            params["sdate"] = start_date
-
-        if end_date:
-            params["edate"] = end_date
+            date_value = datetime.strptime(
+                start_date,
+                "%Y-%m-%d"
+            ).strftime("%d-%b-%Y")
+            params["date"] = date_value
 
         if email_id:
             params["emailId"] = email_id
