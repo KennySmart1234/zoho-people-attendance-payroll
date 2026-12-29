@@ -24,8 +24,9 @@ class PayrollProcessor:
 
             employee_id = record["employee_id"]
 
-            week_start = attendance_date - timedelta(
-                days=attendance_date.weekday()
+            week_start = max(
+                date(year, month, 1),
+                attendance_date - timedelta(days=attendance_date.weekday())
             )
 
             key = (employee_id, week_start)
@@ -35,6 +36,7 @@ class PayrollProcessor:
                     "employee_id": employee_id,
                     "employee_name": record["employee_name"],
                     "department": record.get("department", ""),
+                    "shift_worker": record.get("shift_worker", False),
                     "total_hours": 0,
                     "incomplete_records": 0
                 }
@@ -52,8 +54,12 @@ class PayrollProcessor:
             total_hours = summary["total_hours"]
 
             # Calculate overtime independently for each week.
-            regular_hours = min(total_hours, 40)
-            overtime_hours = max(total_hours - 40, 0)
+            if summary["shift_worker"]:
+                regular_hours = min(total_hours, 40)
+                overtime_hours = max(total_hours - 40, 0)
+            else:
+                regular_hours = total_hours
+                overtime_hours = 0
 
             employee_id = summary["employee_id"]
 
