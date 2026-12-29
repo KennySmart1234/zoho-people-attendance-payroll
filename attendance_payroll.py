@@ -121,6 +121,12 @@ def process_month(year, month):
 
             current_date += timedelta(days=1)
 
+    if not normalized_records:
+        raise SystemExit(
+            f"There were no attendance records for "
+            f"{datetime(year, month, 1).strftime('%B %Y')}."
+        )
+
     processor = PayrollProcessor()
 
     payroll_results = processor.process(
