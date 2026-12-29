@@ -7,14 +7,12 @@ class CSVExporter:
     def export(self, payroll_results, filename="payroll_report.csv"):
 
         if not payroll_results:
-            print("No payroll records to export.")
-            return
+            return False
 
         fieldnames = [
             "employee_id",
             "employee_name",
-            "week_start",
-            "week_end",
+            "department",
             "total_hours",
             "regular_hours",
             "overtime_hours",
@@ -22,11 +20,11 @@ class CSVExporter:
             "payroll_status"
         ]
 
-        with open(filename, "w", newline="") as file:
+        with open(filename, "w", newline="", encoding="utf-8") as file:
 
             writer = csv.DictWriter(file, fieldnames=fieldnames)
 
             writer.writeheader()
             writer.writerows(payroll_results)
 
-        print(f"Payroll report exported successfully: {filename}")
+        return True

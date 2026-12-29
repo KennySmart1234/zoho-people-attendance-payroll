@@ -1,3 +1,4 @@
+
 import sys
 from calendar import monthrange
 from datetime import datetime, timedelta
@@ -49,6 +50,7 @@ def normalize_attendance(entries, employee):
             if not attendance_date:
                 attendance_date = check_out_time.date().isoformat()
 
+        # A date is required to retain an attendance record.
         if not attendance_date:
             continue
 
@@ -108,7 +110,6 @@ def process_month(year, month):
             for entry in entries:
                 entry = entry.copy()
 
-
                 entry["attendance_date"] = date_string
 
                 employee_records = normalize_attendance(
@@ -121,7 +122,13 @@ def process_month(year, month):
             current_date += timedelta(days=1)
 
     processor = PayrollProcessor()
-    payroll_results = processor.process(normalized_records)
+
+    payroll_results = processor.process(
+        normalized_records,
+        year,
+        month
+    )
+
 
     exporter = CSVExporter()
     exporter.export(payroll_results)
@@ -148,7 +155,8 @@ def get_requested_month():
 
     if year < APPLICATION_START_YEAR:
         raise SystemExit(
-            f"Year cannot be earlier than {APPLICATION_START_YEAR}."
+            f"Year cannot be earlier than "
+            f"{APPLICATION_START_YEAR}."
         )
 
     if month < 1 or month > 12:
